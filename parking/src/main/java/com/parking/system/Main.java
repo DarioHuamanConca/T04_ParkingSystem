@@ -1,15 +1,21 @@
 package com.parking.system;
 
 public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+    public static void main(String[] args) {
+        System.out.println("=== PRUEBA DE REGISTRO DE ENTRADA (ESTILO ESPAGUETI) ===");
+        CalculadoraTarifaSpaghetti sistema = new CalculadoraTarifaSpaghetti();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+        // 1. Registro exitoso
+        sistema.registrarEntrada("ABC-123", "AUTO", 10, 30);
+        sistema.registrarEntrada("XYZ-999", "MOTO", 11, 15);
+
+        // 2. Intento de registrar la misma placa (Error)
+        sistema.registrarEntrada("ABC-123", "CAMION", 12, 0);
+
+        // 3. Intento de registrar con tipo inválido (Error)
+        sistema.registrarEntrada("FFF-555", "AVION", 14, 0);
+
+        // 4. Intento de registrar con hora inválida (Error)
+        sistema.registrarEntrada("GGG-777", "AUTO", 25, 0);
     }
 }
