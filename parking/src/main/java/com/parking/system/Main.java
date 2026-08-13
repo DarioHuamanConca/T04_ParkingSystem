@@ -26,6 +26,9 @@ public class Main {
         BigDecimal totalAPagar = servicio.calcularPagoPorHoras(horas);
         System.out.println("Tarifa por hora : S/ " + servicio.getTarifaPorHora());
         System.out.println("Horas registradas: " + horas);
-        System.out.println("Total a pagar    : S/ " + totalAPagar);
+        System.out.println("\n=== 3. PRUEBA DE REGISTRO DE ENTRADA (REFACTORIZADO CON CLEAN CODE) ===");
+        RegistroEntradaService servicioRegistro = new RegistroEntradaService();
+        Vehiculo v1 = servicioRegistro.registrarEntrada("ABC-123", "AUTO", 10, 30);
+        System.out.println("Vehículo registrado correctamente: " + v1.getPlaca() + " [" + v1.getTipo() + "]");
     }
 }
