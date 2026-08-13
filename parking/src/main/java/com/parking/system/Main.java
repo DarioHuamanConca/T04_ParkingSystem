@@ -1,8 +1,10 @@
 package com.parking.system;
 
+import java.math.BigDecimal;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=== PRUEBA DE REGISTRO DE ENTRADA (ESTILO ESPAGUETI) ===");
+        System.out.println("=== 1. PRUEBA DE REGISTRO DE ENTRADA (ESTILO ESPAGUETI) ===");
         CalculadoraTarifaSpaghetti sistema = new CalculadoraTarifaSpaghetti();
 
         // 1. Registro exitoso
@@ -17,5 +19,13 @@ public class Main {
 
         // 4. Intento de registrar con hora inválida (Error)
         sistema.registrarEntrada("GGG-777", "AUTO", 25, 0);
+
+        System.out.println("\n=== 2. PRUEBA DE CÁLCULO DE PAGO POR HORAS ===");
+        CalculadoraPagoService servicio = new CalculadoraPagoService(new BigDecimal("5.00"));
+        int horas = 3;
+        BigDecimal totalAPagar = servicio.calcularPagoPorHoras(horas);
+        System.out.println("Tarifa por hora : S/ " + servicio.getTarifaPorHora());
+        System.out.println("Horas registradas: " + horas);
+        System.out.println("Total a pagar    : S/ " + totalAPagar);
     }
 }
